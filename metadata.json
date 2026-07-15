@@ -1,0 +1,6 @@
+{
+  "name": "Mswafi Collections",
+  "description": "Premium 70s-80s retro-styled streetwear and sneaker storefront with seamless WhatsApp ordering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

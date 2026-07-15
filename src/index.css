@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;700&family=Syne:wght@800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-retro-blue: #A8D0DB;
+  --color-retro-teal: #94b9c1;
+  --color-retro-sand: #D2B48C;
+  --color-retro-clay: #8B4513;
+  --color-retro-yellow: #FFD700;
+  --color-retro-dark: #1a1a1a;
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-heavy: "Syne", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom Utilities and Effects */
+
+.film-grain {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  right: -50%;
+  bottom: -50%;
+  width: 200%;
+  height: 200%;
+  background: transparent url('data:image/svg+xml,%3Csvg viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="4" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%" height="100%" filter="url(%23noiseFilter)" opacity="0.09"/%3E%3C/svg%3E') repeat;
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: 100;
+  animation: grain-animation 10s steps(8) infinite;
+}
+
+@keyframes grain-animation {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-3%, -3%); }
+  20% { transform: translate(-6%, 3%); }
+  30% { transform: translate(3%, -6%); }
+  40% { transform: translate(-3%, 9%); }
+  50% { transform: translate(-6%, 3%); }
+  60% { transform: translate(9%, 0); }
+  70% { transform: translate(0, 6%); }
+  80% { transform: translate(-9%, 0); }
+  90% { transform: translate(6%, 3%); }
+}
+
+/* Halftone style dots */
+.halftone-bg {
+  background-image: radial-gradient(rgba(18, 21, 26, 0.08) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+
+.halftone-bg-light {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1.5px, transparent 1.5px);
+  background-size: 12px 12px;
+}
+
+/* Retro Stamp border */
+.stamp-border {
+  border: 6px double #12151a;
+}
+
+/* Offset retro drop-shadows */
+.shadow-retro {
+  box-shadow: 4px 4px 0px 0px rgba(18, 21, 26, 1);
+}
+
+.shadow-retro-lg {
+  box-shadow: 8px 8px 0px 0px rgba(18, 21, 26, 1);
+}
+
+.shadow-retro-yellow {
+  box-shadow: 6px 6px 0px 0px #f7cb46;
+}
+
+.shadow-retro-clay {
+  box-shadow: 6px 6px 0px 0px #cc744c;
+}
+
+/* Torn paper or deckle edge simulation */
+.torn-edge {
+  clip-path: polygon(
+    0% 0%, 5% 2%, 10% 0%, 15% 3%, 20% 0%, 25% 2%, 30% 0%, 35% 4%, 40% 1%, 45% 3%, 50% 0%, 55% 2%, 60% 0%, 65% 3%, 70% 1%, 75% 2%, 80% 0%, 85% 3%, 90% 0%, 95% 2%, 100% 0%, 
+    99% 10%, 100% 20%, 98% 30%, 100% 40%, 99% 50%, 100% 60%, 98% 70%, 100% 80%, 99% 90%, 100% 100%, 
+    95% 98%, 90% 100%, 85% 97%, 80% 99%, 75% 98%, 70% 100%, 65% 97%, 60% 99%, 55% 98%, 50% 100%, 45% 97%, 40% 99%, 35% 98%, 30% 100%, 25% 97%, 20% 99%, 15% 98%, 10% 100%, 5% 97%, 0% 100%, 
+    1% 90%, 0% 80%, 2% 70%, 0% 60%, 1% 50%, 0% 40%, 2% 30%, 0% 20%, 1% 10%
+  );
+}
+
+/* Warm Light Leak overlay */
+.light-leak {
+  background: radial-gradient(circle at 10% 20%, rgba(247, 203, 70, 0.25) 0%, rgba(204, 116, 76, 0.15) 40%, transparent 70%);
+  filter: blur(40px);
+}
+
+.light-leak-2 {
+  background: radial-gradient(circle at 90% 80%, rgba(204, 116, 76, 0.2) 0%, rgba(148, 185, 193, 0.15) 50%, transparent 80%);
+  filter: blur(50px);
+}
+
+/* Vintage starburst shine animation */
+@keyframes starburst-spin {
+  0% { transform: rotate(0deg) scale(1); opacity: 0.7; }
+  50% { transform: rotate(180deg) scale(1.2); opacity: 1; }
+  100% { transform: rotate(360deg) scale(1); opacity: 0.7; }
+}
+
+.starburst-shine {
+  animation: starburst-spin 8s linear infinite;
+}
+
+/* Custom scrollbar for retro feel */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #cadbe5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a1a1a;
+  border: 2px solid #A8D0DB;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8B4513;
+}
+
+/* Immersive UI Gradient Background */
+.immersive-gradient-bg {
+  background-color: #A8D0DB;
+  background-image: radial-gradient(circle at 50% 120%, #FFD700 0%, #FFD700 30%, transparent 70%);
+}
+
+.arched-header {
+  font-family: 'Arial Black', 'Syne', sans-serif;
+  transform: perspective(500px) rotateX(10deg);
+}
+
+/* Marquee scrolling animation */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: inline-block;
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: inline-block;
+  animation: marquee 25s linear infinite reverse;
+}
+
+
